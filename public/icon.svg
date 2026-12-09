@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0532C" />
+      <stop offset="100%" stop-color="#A82C13" />
+    </linearGradient>
+    <linearGradient id="pieLight" x1="256" y1="76" x2="436" y2="436" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8F6B" />
+      <stop offset="100%" stop-color="#F2633F" />
+    </linearGradient>
+    <linearGradient id="pieMid" x1="120" y1="90" x2="290" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D24726" />
+      <stop offset="100%" stop-color="#B73218" />
+    </linearGradient>
+    <filter id="tileShadow" x="115" y="135" width="220" height="250" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5C1306" flood-opacity="0.38" />
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <circle cx="284" cy="256" r="154" fill="url(#pieLight)" />
+  <path d="M284 102 A154 154 0 0 1 438 256 L284 256 Z" fill="#FFB399" opacity="0.55" />
+  <path d="M284 256 L284 410 A154 154 0 0 1 130 256 A154 154 0 0 1 284 102 Z" fill="url(#pieMid)" />
+  <g filter="url(#tileShadow)">
+    <rect x="110" y="146" width="196" height="220" rx="28" fill="#B72D14" />
+    <rect x="110" y="146" width="196" height="220" rx="28" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="4" />
+    <path d="M170 318V194H219.5C237.8 194 251.4 198.4 260.3 207.2C269.3 216 273.8 228.1 273.8 243.6C273.8 259.1 269.1 271.2 259.8 280C250.5 288.7 236.7 293.1 218.5 293.1H198.5V318H170ZM198.5 270.6H216.2C225.7 270.6 232.9 268.3 237.7 263.8C242.6 259.2 245 252.5 245 243.6C245 234.8 242.6 228.1 237.7 223.7C232.9 219.2 225.7 217 216.2 217H198.5V270.6Z" fill="#FFFFFF" />
+  </g>
+</svg>

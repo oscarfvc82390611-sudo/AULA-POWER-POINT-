@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student account preferences and profile isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "darkMode": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "darkMode", "createdAt", "updatedAt"]
+    },
+    "ModuleProgress": {
+      "title": "ModuleProgress",
+      "description": "Student progress, video completion, practice completion, and evaluation score for a single PowerPoint module.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "videoWatched": {
+          "type": "boolean"
+        },
+        "practiceCompleted": {
+          "type": "boolean"
+        },
+        "quizScore": {
+          "type": "number"
+        },
+        "quizPassed": {
+          "type": "boolean"
+        },
+        "attempts": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "moduleId", "videoWatched", "practiceCompleted", "quizScore", "quizPassed", "attempts", "updatedAt"]
+    },
+    "ShortcutProgress": {
+      "title": "ShortcutProgress",
+      "description": "Student keyboard shortcut trainer records and completed shortcuts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completedIds": {
+          "type": "array"
+        },
+        "bestStreak": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "completedIds", "bestStreak", "accuracy", "updatedAt"]
+    },
+    "FinalProject": {
+      "title": "FinalProject",
+      "description": "Mandatory final slide deck project required for course certification.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "themeId": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slidesCount": {
+          "type": "number"
+        },
+        "slides": {
+          "type": "array"
+        },
+        "rubricScore": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "approved"],
+          "maxLength": 20
+        },
+        "certificateCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "studentName", "themeId", "slidesCount", "slides", "rubricScore", "status", "certificateCode", "createdAt", "updatedAt"]
+    },
+    "LiveClassNote": {
+      "title": "LiveClassNote",
+      "description": "Personal student notes captured during live classes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "sessionId", "content", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile and preferences."
+    },
+    "/users/{userId}/progress/{moduleId}": {
+      "schema": { "$ref": "#/entities/ModuleProgress" },
+      "description": "Per-module gradebook and learning progress records."
+    },
+    "/users/{userId}/shortcuts/{statId}": {
+      "schema": { "$ref": "#/entities/ShortcutProgress" },
+      "description": "Keyboard shortcuts practice progress."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/FinalProject" },
+      "description": "Mandatory final slide deck project and certification metadata."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/LiveClassNote" },
+      "description": "Live class personal notes."
+    }
+  }
+}

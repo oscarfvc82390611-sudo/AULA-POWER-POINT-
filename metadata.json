@@ -1,0 +1,8 @@
+{
+  "name": "AULA POWER POINT",
+  "description": "Plataforma interactiva completa para aprender PowerPoint desde cero: partes de la interfaz, guía paso a paso, videoclases, plantillas editables, comandos rápidos, exportación, control de notas, clases en vivo, proyecto final y certificación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
